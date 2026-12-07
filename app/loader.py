@@ -1,7 +1,8 @@
 import pandas as pd
-from sqlalchemy import Enum, text
+from sqlalchemy import text
 
 from app.database import get_engine
+from app.models import WIND_DIRECTION_TYPE
 
 CSV_PATH = "GlobalWeatherRepository.csv"
 
@@ -25,13 +26,6 @@ COLUMNS = {
     "air_quality_us-epa-index": "air_quality_us_epa_index",
     "air_quality_gb-defra-index": "air_quality_gb_defra_index",
 }
-
-WIND_DIRECTION_TYPE = Enum(
-    "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
-    "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW",
-    name="winddirection",
-)
-
 
 def read_weather_csv(path):
     df = pd.read_csv(path, usecols=list(COLUMNS))
